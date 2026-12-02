@@ -10,14 +10,33 @@ Please include as much of the following as you can:
 - A description of the vulnerability and its potential impact
 - Steps to reproduce it
 - Any relevant logs, screenshots, or proof-of-concept code
-- Which app version you tested on (Deck / Overlay / Python backend)
+- Which app version you tested on (Windows WPF / Linux Avalonia / Python backend / Updates & Community)
 
-You should expect an initial response within a few days. Once the issue is confirmed, a fix will be prioritized and shipped through the Microsoft Store as a new version. Credit will be given in the release notes or kept anonymous, your choice.
+You should expect an initial response within a few days. Once the issue is confirmed, a fix will be prioritized and distributed through the affected platform’s official release channel. Credit will be given in the release notes or kept anonymous, your choice.
 
 ## Scope
 
-This project has two components that could be relevant to a report:
-- **FrontLineOverlay** (C# / WPF) — the floating overlay window
-- **FrontlineServer** (Python) — handles system audio capture (WASAPI loopback), song recognition, and lyrics fetching, and exposes a local WebSocket server used only for communication between the overlay and the backend on the same machine
+Security reports may concern any of the following components:
 
-The app does not record or transmit raw audio, only anonymous fingerprints used for song recognition. It can also send optional, anonymous usage statistics (such as the selected theme and language), which never include songs, lyrics or personal data and can be turned off in Settings. See [PRIVACY.md](./PRIVACY.md) for details on what data is and isn't collected.
+- **Frontline** (C# / WPF) — Windows desktop overlay and official Store integration.
+- **FrontLine-Linux** (C# / Avalonia) — Linux desktop overlay.
+- **FrontlineServer** (Python) — system audio capture, song recognition, lyrics and translation, and local WebSocket communication between the interface and backend.
+- **Updates & Community** — the read-only signed bulletin feed, its verifier, local cache and publishing process.
+
+## Signed Updates & Community Feed (Windows 1.8.0)
+
+The official Microsoft Store edition retrieves a public JSON bulletin from the project's GitHub Pages site over HTTPS. This is an informational feed, not an executable update mechanism.
+
+- The verifier requires both Ed25519 and ML-DSA-65 signatures over the same domain-separated payload bytes. Both public keys are embedded in the application; keys supplied by the feed are not trusted.
+- Missing or invalid signatures cause rejection. There is no single-signature fallback.
+- The verifier checks the schema, product, channel, payload size, validity window, and feed ID. Previously accepted IDs and payload hashes are used to help prevent rollback and conflicting content.
+- The feed is read-only; external links in the signed content are disabled by the verifier. No executable instructions are accepted from the feed.
+- Private signing keys are kept outside the public repository and are not distributed with the app. Publication uses the maintainer's separate local signing workflow and pull requests to the protected branch.
+
+Please report suspected signature bypasses, rollback attacks, unauthorized publications, key exposure, or unsafe content handling privately. Include the affected version and, if safe, the feed ID and a reproducible example. Do not send private keys, access tokens or other credentials.
+
+## Privacy and Diagnostics
+
+Song recognition uses short system-audio samples and sends audio-derived recognition data to an external recognition service. Optional usage statistics are separate and can be disabled in Settings → General. In supported Windows builds, these include the Updates & Community visibility preference and screen-opening events. The community feed can also be disabled independently.
+
+See [PRIVACY.md](./PRIVACY.md) for the data categories, external services and controls. Please redact personal information, credentials and unrelated audio or lyrics from security reports.
