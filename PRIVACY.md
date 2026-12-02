@@ -86,7 +86,7 @@ The implementation is available in the [project's source code](https://github.co
 
 ## Updates & Community
 
-Starting with version 1.8.0, the official Windows Microsoft Store edition includes a read-only bulletin board for project news and development updates. It is enabled by default and can be turned off in **Settings → General → Show updates & community button**. The feature is not enabled by default in ordinary source builds and is not included in the Linux version at this release.
+The Windows edition includes a read-only bulletin board for project news and development updates. It is enabled by default and can be turned off in **Settings → General → Show updates & community button**. The feature is available in packaged and unpackaged Windows builds, including builds from source. It is not included in the Linux version at this release.
 
 When enabled, the app periodically requests a public [signed JSON feed](https://juliocax.github.io/FrontLine-Lyrics-Desktop/community/feed.signed.json) over HTTPS from GitHub Pages. Requests do not include an account, songs, lyrics, settings, or an app-generated user identifier. The feed client does not use cookies. GitHub may receive normal connection metadata, including your IP address, under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
