@@ -31,11 +31,38 @@ namespace FrontLineOverlay
 
         private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(5) };
         private static int _sending;
+#if OFFICIAL_STORE_BUILD
+        private const string KeyCommunityOpened = "TelemetryCommunityOpenedPending";
+        private static readonly object CommunityCounterGate = new();
+        private static long _communityCounterGeneration;
+
+        private static int PendingCommunityOpenings() =>
+            int.TryParse(AppSettings.GetString(KeyCommunityOpened, "0"), NumberStyles.None,
+                CultureInfo.InvariantCulture, out int count) && count >= 0 ? count : 0;
+
+        private static void SaveCommunityOpenings(int count) =>
+            AppSettings.SetString(KeyCommunityOpened, count.ToString(CultureInfo.InvariantCulture));
+#endif
 
         public static bool Enabled
         {
             get => AppSettings.GetBool(KeyEnabled, true);
-            set => AppSettings.SetBool(KeyEnabled, value);
+            set
+            {
+#if OFFICIAL_STORE_BUILD
+                lock (CommunityCounterGate)
+                {
+                    AppSettings.SetBool(KeyEnabled, value);
+                    if (!value)
+                    {
+                        _communityCounterGeneration++;
+                        SaveCommunityOpenings(0);
+                    }
+                }
+#else
+                AppSettings.SetBool(KeyEnabled, value);
+#endif
+            }
         }
 
         public static bool WelcomeShown
@@ -157,7 +184,7 @@ namespace FrontLineOverlay
                 });
                 if (live != null)
                     foreach (var item in live)
-                        if (properties.ContainsKey(item.Key)) properties[item.Key] = item.Value;
+                        if (properties.ContainsKey(item.Key) || item.Key == "updates_enabled") properties[item.Key] = item.Value;
             }
             catch (Exception ex)
             {
@@ -167,6 +194,28 @@ namespace FrontLineOverlay
             }
             return properties;
         }
+
+#if OFFICIAL_STORE_BUILD
+        // Count locally; opening the bulletin never initiates an analytics request.
+        public static void RecordCommunityOpened()
+        {
+            try
+            {
+                lock (CommunityCounterGate)
+                {
+                    if (!IsConfigured || Host == null || !Enabled || !WelcomeShown) return;
+                    int pending = PendingCommunityOpenings();
+                    if (pending < int.MaxValue) SaveCommunityOpenings(pending + 1);
+                }
+            }
+            catch (Exception ex)
+            {
+#if DEBUG
+                System.Diagnostics.Debug.WriteLine("[Telemetry] community counter: " + ex.GetType().Name);
+#endif
+            }
+        }
+#endif
 
         public static async Task SendSnapshotIfDueAsync(TelemetrySnapshot snap)
         {
@@ -186,6 +235,21 @@ namespace FrontLineOverlay
                     .ToString(CultureInfo.InvariantCulture);
 
                 var currentSettings = CurrentSettings(snap);
+#if OFFICIAL_STORE_BUILD
+                int sentOpenings = 0;
+                long counterGeneration = 0;
+                bool includesCommunity = currentSettings.ContainsKey("updates_enabled");
+                lock (CommunityCounterGate)
+                {
+                    if (!Enabled || !WelcomeShown) return;
+                    if (includesCommunity)
+                    {
+                        sentOpenings = PendingCommunityOpenings();
+                        counterGeneration = _communityCounterGeneration;
+                        currentSettings["updates_opened"] = sentOpenings;
+                    }
+                }
+#endif
 
                 var evt = new
                 {
@@ -220,7 +284,20 @@ namespace FrontLineOverlay
                 System.Diagnostics.Debug.WriteLine("[Telemetry] " + (int)res.StatusCode + " " + json);
 #endif
                 if (res.IsSuccessStatusCode)
+                {
+#if OFFICIAL_STORE_BUILD
+                    lock (CommunityCounterGate)
+                    {
+                        // Keep openings that occurred during the HTTP request. Never
+                        // subtract from a new counter after an opt-out/opt-in cycle.
+                        if (includesCommunity && counterGeneration == _communityCounterGeneration)
+                            SaveCommunityOpenings(Math.Max(0, PendingCommunityOpenings() - sentOpenings));
+                        AppSettings.SetString(KeyLastSent, DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
+                    }
+#else
                     AppSettings.SetString(KeyLastSent, DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
+#endif
+                }
             }
             catch (Exception ex)
             {

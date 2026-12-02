@@ -1637,6 +1637,131 @@ FL_TRANSLATIONS.id.doc170 = {
   "translationModels": "Model terjemahan: di Kelola model, pilih bahasa sumber dan tujuan, lalu FrontLine mengunduh model yang kurang untuk menerjemahkan secara luring."
 };
 
+
+// Windows 1.8.0 release and tutorial.
+FL_TRANSLATIONS.en.release180 = {
+  "title": "What’s new in FrontLine Lyrics 1.8",
+  "read": "Read the release notes",
+  "tutorial": "Windows tutorial — 1.8.0",
+  "new": "New in 1.8.0",
+  "download": "Download for Windows",
+  "guide": "Read the Windows tutorial",
+  "h0": "Updates & Community",
+  "p0": "The official Microsoft Store edition has a new bulletin board for news and development updates. You can hide it in General settings.",
+  "h1": "Improved romanization",
+  "p1": "Improved handling of non-Latin scripts, including Hindi, Tamil, Telugu and Malayalam.",
+  "h2": "Spotify synchronization",
+  "p2": "Use the manual mode and the lyric arrows to adjust synchronization. The old manual sync button in Settings has been removed.",
+  "h3": "New themes",
+  "p3": "Choose Tropical Sunset, City Lights, Cat Lovers or Neon Nights in General settings.",
+  "h4": "Optional usage statistics",
+  "p4": "When anonymous usage statistics are enabled, Updates screen openings and its enabled or disabled preference are included."
+};
+FL_TRANSLATIONS.pt.release180 = {
+  "title": "Novidades do FrontLine Lyrics 1.8",
+  "read": "Leia as notas da versão",
+  "tutorial": "Tutorial Windows — 1.8.0",
+  "new": "Novidades da 1.8.0",
+  "download": "Baixar para Windows",
+  "guide": "Leia o tutorial Windows",
+  "h0": "Novidades e comunidade",
+  "p0": "A edição oficial da Microsoft Store tem um novo mural para notícias e informações sobre o desenvolvimento. Você pode ocultá-lo nas configurações gerais.",
+  "h1": "Romanização aprimorada",
+  "p1": "Melhorias no tratamento de escritas não latinas, incluindo hindi, tâmil, telugu e malaiala.",
+  "h2": "Sincronização do Spotify",
+  "p2": "Use o modo manual e as setas da letra para ajustar a sincronização. O antigo botão de sincronização manual nas configurações foi removido.",
+  "h3": "Novos temas",
+  "p3": "Escolha Pôr do Sol Tropical, Luzes da Cidade, Cat Lovers ou Neon Nights nas configurações gerais.",
+  "h4": "Estatísticas de uso opcionais",
+  "p4": "Quando as estatísticas anônimas estão ativadas, são incluídas as aberturas de Novidades e a preferência de exibição do recurso."
+};
+FL_TRANSLATIONS.es.release180 = {
+  "title": "Novedades de FrontLine Lyrics 1.8",
+  "read": "Lee las notas de la versión",
+  "tutorial": "Tutorial Windows — 1.8.0",
+  "new": "Novedades de 1.8.0",
+  "download": "Descargar para Windows",
+  "guide": "Lee el tutorial Windows",
+  "h0": "Novedades y comunidad",
+  "p0": "La edición oficial de Microsoft Store tiene un nuevo tablón de noticias y novedades del desarrollo. Puedes ocultarlo en los ajustes generales.",
+  "h1": "Romanización mejorada",
+  "p1": "Mejor tratamiento de escrituras no latinas, como hindi, tamil, telugu y malayalam.",
+  "h2": "Sincronización de Spotify",
+  "p2": "Usa el modo manual y las flechas de las letras para ajustar la sincronización. Se eliminó el antiguo botón de sincronización manual de los ajustes.",
+  "h3": "Nuevos temas",
+  "p3": "Elige Atardecer Tropical, Luces de la Ciudad, Amantes de los Gatos o Noches Neón en los ajustes generales.",
+  "h4": "Estadísticas de uso opcionales",
+  "p4": "Si activas las estadísticas anónimas, se incluyen las aperturas de Novedades y la preferencia de mostrar u ocultar esta función."
+};
+FL_TRANSLATIONS.fr.release180 = {
+  "title": "Nouveautés de FrontLine Lyrics 1.8",
+  "read": "Lire les notes de version",
+  "tutorial": "Tutoriel Windows — 1.8.0",
+  "new": "Nouveautés de 1.8.0",
+  "download": "Télécharger pour Windows",
+  "guide": "Lire le tutoriel Windows",
+  "h0": "Actualités et communauté",
+  "p0": "L’édition officielle Microsoft Store propose un tableau d’annonces. Vous pouvez le masquer dans les paramètres généraux.",
+  "h1": "Romanisation améliorée",
+  "p1": "Meilleure gestion des écritures non latines, notamment hindi, tamoul, télougou et malayalam.",
+  "h2": "Synchronisation Spotify",
+  "p2": "Utilisez le mode manuel et les flèches des paroles pour ajuster la synchronisation. L’ancien bouton de synchronisation manuelle des paramètres a été supprimé.",
+  "h3": "Nouveaux thèmes",
+  "p3": "Choisissez Tropical Sunset, City Lights, Cat Lovers ou Neon Nights dans les paramètres généraux.",
+  "h4": "Statistiques facultatives",
+  "p4": "Si les statistiques anonymes sont activées, les ouvertures des actualités et la préférence d’affichage sont également comptabilisées."
+};
+FL_TRANSLATIONS.id.release180 = {
+  "title": "Yang baru di FrontLine Lyrics 1.8",
+  "read": "Baca catatan rilis",
+  "tutorial": "Tutorial Windows — 1.8.0",
+  "new": "Baru di 1.8.0",
+  "download": "Unduh untuk Windows",
+  "guide": "Baca tutorial Windows",
+  "h0": "Pembaruan & komunitas",
+  "p0": "Edisi resmi Microsoft Store memiliki papan pengumuman untuk berita dan perkembangan aplikasi. Kamu dapat menyembunyikannya di Pengaturan umum.",
+  "h1": "Romanisasi yang lebih baik",
+  "p1": "Penanganan aksara non-Latin ditingkatkan, termasuk Hindi, Tamil, Telugu, dan Malayalam.",
+  "h2": "Sinkronisasi Spotify",
+  "p2": "Gunakan mode manual dan panah lirik untuk menyesuaikan sinkronisasi. Tombol sinkronisasi manual lama di Pengaturan telah dihapus.",
+  "h3": "Tema baru",
+  "p3": "Pilih Senja Tropis, Cahaya Kota, Pencinta Kucing, atau Malam Neon di Pengaturan umum.",
+  "h4": "Statistik penggunaan opsional",
+  "p4": "Jika statistik anonim diaktifkan, pembukaan layar Pembaruan dan preferensi tampil atau sembunyikan fitur ini turut dicatat."
+};
+
+// Windows tutorial 1.8.0 only; older tutorials retain their original translations.
+FL_TRANSLATIONS.en.doc180 = {
+  "homeCommunity": "Updates & Community: opens the bulletin board with news and development updates in the official Microsoft Store edition. The other footer buttons let you support, rate or send feedback.",
+  "generalCommunity": "Show Updates & Community: turn this switch off to hide the community button on the home screen and stop fetching bulletins. Turn it on to show the button again.",
+  "statistics": "Anonymous usage statistics: turn optional statistics on or off. Settings snapshots are sent at most once every 24 hours after a successful send; community screen openings are counted separately when available. Statistics do not include songs, lyrics or searches.",
+  "spotifyManual": "When using Spotify, switch to Manual mode to enable the lyric synchronization arrows."
+};
+FL_TRANSLATIONS.pt.doc180 = {
+  "homeCommunity": "Novidades e comunidade: abre o painel de comunicados e notícias do desenvolvimento na edição oficial da Microsoft Store. Os demais botões do rodapé permitem apoiar, avaliar ou enviar feedback.",
+  "generalCommunity": "Mostrar novidades e comunidade: desative este interruptor para ocultar o botão da comunidade na tela inicial e interromper a busca de comunicados. Ative-o para voltar a exibir o botão.",
+  "statistics": "Estatísticas anônimas de uso: ative ou desative as estatísticas opcionais. O relatório de configurações é enviado no máximo uma vez a cada 24 horas após um envio bem-sucedido; as aberturas do painel da comunidade são contabilizadas separadamente, quando disponível. As estatísticas não incluem músicas, letras ou buscas.",
+  "spotifyManual": "Ao usar o Spotify, altere o interruptor para o modo Manual para ativar as setinhas de sincronização da letra."
+};
+FL_TRANSLATIONS.es.doc180 = {
+  "homeCommunity": "Novedades y comunidad: abre el panel de noticias y novedades del desarrollo en la edición oficial de Microsoft Store. Los demás botones inferiores permiten apoyar, valorar o enviar comentarios.",
+  "generalCommunity": "Mostrar novedades y comunidad: desactiva este interruptor para ocultar el botón de comunidad en la pantalla de inicio y dejar de descargar comunicados. Actívalo para volver a mostrarlo.",
+  "statistics": "Estadísticas de uso anónimas: activa o desactiva las estadísticas opcionales. Los informes de configuración se envían como máximo una vez cada 24 horas tras un envío correcto; las aperturas del panel de comunidad se cuentan por separado cuando está disponible. No incluyen canciones, letras ni búsquedas.",
+  "spotifyManual": "Al usar Spotify, cambia el interruptor al modo Manual para activar las flechas de sincronización de la letra."
+};
+FL_TRANSLATIONS.fr.doc180 = {
+  "homeCommunity": "Actualités et communauté : ouvre le panneau des nouvelles et des informations sur le développement dans l’édition officielle du Microsoft Store. Les autres boutons du bas permettent de soutenir, noter ou envoyer des commentaires.",
+  "generalCommunity": "Afficher les actualités et la communauté : désactivez cet interrupteur pour masquer le bouton sur l’écran d’accueil et arrêter la récupération des annonces. Réactivez-le pour afficher le bouton.",
+  "statistics": "Statistiques d’utilisation anonymes : activez ou désactivez les statistiques facultatives. Les rapports de paramètres sont envoyés au maximum toutes les 24 heures après un envoi réussi ; les ouvertures du panneau sont comptées séparément lorsqu’il est disponible. Les statistiques ne contiennent ni chansons, ni paroles, ni recherches.",
+  "spotifyManual": "Lorsque vous utilisez Spotify, passez en mode Manuel avec l’interrupteur pour activer les flèches de synchronisation des paroles."
+};
+FL_TRANSLATIONS.id.doc180 = {
+  "homeCommunity": "Pembaruan & komunitas: membuka papan berita dan perkembangan aplikasi pada edisi resmi Microsoft Store. Tombol lain di bagian bawah memungkinkan kamu mendukung, memberi nilai, atau mengirim masukan.",
+  "generalCommunity": "Tampilkan pembaruan & komunitas: nonaktifkan sakelar ini untuk menyembunyikan tombol komunitas di layar utama dan menghentikan pengambilan pengumuman. Aktifkan kembali untuk menampilkan tombol.",
+  "statistics": "Statistik penggunaan anonim: aktifkan atau nonaktifkan statistik opsional. Laporan pengaturan dikirim paling banyak sekali setiap 24 jam setelah pengiriman berhasil; pembukaan panel komunitas dihitung secara terpisah jika tersedia. Statistik tidak memuat lagu, lirik, atau pencarian.",
+  "spotifyManual": "Saat menggunakan Spotify, ubah sakelar ke mode Manual untuk mengaktifkan panah sinkronisasi lirik."
+};
+
 function flTranslate(lang, path) {
   const parts = path.split(".");
   let node = FL_TRANSLATIONS[lang] || FL_TRANSLATIONS.en;

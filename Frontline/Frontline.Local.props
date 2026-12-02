@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' And '$(OfficialStoreBuild)' == ''">
+    <OfficialStoreBuild>true</OfficialStoreBuild>
+  </PropertyGroup>
+</Project>

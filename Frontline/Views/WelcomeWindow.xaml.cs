@@ -175,6 +175,15 @@ namespace FrontLineOverlay
             TxtTutorials.Visibility = string.IsNullOrWhiteSpace(_tutorialsUrl) ? Visibility.Collapsed : Visibility.Visible;
             TxtTelHeader.Text = t.TelHeader;
             TxtTelIntro.Text = t.TelIntro;
+#if OFFICIAL_STORE_BUILD
+            TxtTelIntro.Text += lang switch
+            {
+                "pt" => " Nas versões com Novidades, o mesmo relatório inclui o estado dessa opção e o total de aberturas desde o último envio bem-sucedido.",
+                "es" => " En las versiones con Novedades, el mismo informe incluye su estado y el total de aperturas desde el último envío correcto.",
+                "id" => " Pada versi dengan Pembaruan, laporan yang sama mencakup status opsi tersebut dan jumlah pembukaan sejak laporan terakhir berhasil dikirim.",
+                _ => " In builds with Updates, the same report includes its enabled setting and the total number of openings since the last successful report."
+            };
+#endif
             TxtSentLabel.Text = t.SentLabel;
             TxtNeverSent.Text = t.NeverSent;
             TxtProvider.Text = t.Provider;

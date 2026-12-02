@@ -189,6 +189,9 @@ async def ws_handler(websocket):
                     manager.festival_prev_song()
                 elif action == "FESTIVAL_JUMP_LINE":
                     manager.festival_jump_line(int(command.get("delta", 0)))
+                elif action == "MANUAL_CLOCK_SET":
+                    if type(command.get("on")) is bool:
+                        manager.set_manual_clock(command["on"])
                 elif action == "SET_SYNC_TIME":
                     new_time = command.get("time", 0.0)
                     try:

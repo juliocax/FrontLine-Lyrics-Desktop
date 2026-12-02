@@ -156,7 +156,8 @@ instalar_crash_guard()
 
 
 if __name__ == "__main__":
-    # pyinstaller --noconfirm --onedir --windowed --collect-all anyascii --collect-all winrt --hidden-import winrt.windows.media.control --hidden-import winrt.windows.storage.streams --hidden-import crash_guard --hidden-import media_session --hidden-import music_manager --hidden-import audio_capture --hidden-import recognition --hidden-import lyrics --hidden-import cover_art --hidden-import translation --hidden-import smtc_policy --hidden-import tuning --hidden-import task_utils --hidden-import workers --hidden-import ws_server --name "FrontlineServer" "FrontlineServer.py"
+    # Build Windows backend (PowerShell, from FrontlineServer/):
+    # .\build-windows.ps1
     server_port = 8765
     
     if len(sys.argv) > 2 and sys.platform == "win32":

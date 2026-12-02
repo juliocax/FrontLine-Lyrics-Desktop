@@ -49,6 +49,37 @@ namespace FrontLineOverlay
 
         private static readonly Dictionary<string, Dictionary<string, string[]>> Notes = new()
         {
+            ["1.8.0"] = new()
+            {
+                ["en"] = new[]
+                {
+                    "Updates & Community\nThe Windows edition has a new bulletin board for news and development updates. You can hide it in General settings.",
+                    "Romanization fix\nFixed romanization issues affecting non-Latin scripts, including Hindi, Tamil, Telugu and Malayalam.",
+                    "Change to Spotify synchronization policy\nPreviously, the app followed the Spotify playback timeline. Now, when you switch on Manual mode, the lyrics stop following the Spotify playback timeline automatically, and you can adjust synchronization manually using the arrows that appear.",
+
+                },
+                ["pt"] = new[]
+                {
+                    "Novidades e comunidade\nA edição para Windows tem um novo mural para notícias e informações sobre o desenvolvimento. Você pode ocultá-lo nas configurações gerais.",
+                    "Correção da romanização\nCorrigimos problemas na romanização de escritas não latinas, incluindo hindi, tâmil, telugu e malaiala.",
+                    "Mudança na política de sincronização do Spotify\nAntes, o aplicativo acompanhava a linha do tempo da música no Spotify. Agora, ao ativar o interruptor do modo Manual, a letra deixa de acompanhar automaticamente a linha do tempo da música, e você pode ajustar a sincronização manualmente com as setinhas que aparecem.",
+
+                },
+                ["es"] = new[]
+                {
+                    "Novedades y comunidad\nLa edición para Windows tiene un nuevo tablón de noticias e información sobre el desarrollo. Puedes ocultarlo en los ajustes generales.",
+                    "Corrección de la romanización\nCorregimos problemas de romanización de escrituras no latinas, como hindi, tamil, telugu y malayalam.",
+                    "Cambio en la política de sincronización de Spotify\nAntes, la aplicación seguía la línea de tiempo de la canción en Spotify. Ahora, al activar el interruptor del modo Manual, la letra deja de seguir automáticamente la línea de tiempo de la canción y puedes ajustar la sincronización manualmente con las flechas que aparecen.",
+
+                },
+                ["id"] = new[]
+                {
+                    "Pembaruan & komunitas\nEdisi Windows memiliki papan pengumuman baru untuk berita dan informasi perkembangan aplikasi. Kamu dapat menyembunyikannya di Pengaturan umum.",
+                    "Perbaikan romanisasi\nMemperbaiki masalah romanisasi pada aksara non-Latin, termasuk Hindi, Tamil, Telugu, dan Malayalam.",
+                    "Perubahan kebijakan sinkronisasi Spotify\nSebelumnya, aplikasi mengikuti linimasa pemutaran lagu di Spotify. Kini, saat sakelar mode Manual diaktifkan, lirik tidak lagi mengikuti linimasa lagu secara otomatis, dan kamu dapat menyesuaikan sinkronisasi secara manual menggunakan panah yang muncul.",
+
+                },
+            },
             ["1.7.0"] = new()
             {
                 ["en"] = new[]
@@ -240,8 +271,9 @@ namespace FrontLineOverlay
 
         internal const string Version16AnnouncementUrl = "https://buymeacoffee.com/juliocax/frontline-lyrics-1-6";
 
-        private static string? FullReleaseUrl => CurrentVersion switch
+        internal static string? FullReleaseUrl => CurrentVersion switch
         {
+            "1.8.0" => "https://buymeacoffee.com/juliocax/frontline-lyrics-1-8",
             "1.7.0" => "https://buymeacoffee.com/juliocax/frontline-lyrics-1-7",
             "1.6.0" or "1.6.1" or "1.6.2" => Version16AnnouncementUrl,
             "1.5.0" or "1.5.1" or "1.5.2" or "1.5.3" => "https://buymeacoffee.com/juliocax/frontline-lyrics-1-5-0",

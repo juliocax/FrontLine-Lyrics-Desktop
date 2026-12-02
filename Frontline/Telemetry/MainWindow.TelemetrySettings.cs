@@ -22,6 +22,14 @@ namespace FrontLineOverlay
                 "Opcional. Compartilha configurações de aparência, tradução, janela e controles, versão do app e idioma do sistema, no máximo uma vez ao dia. Não envia músicas, letras, buscas ou chaves de API.",
                 "Opcional. Comparte ajustes de apariencia, traducción, ventana y controles, versión de la app e idioma del sistema, como máximo una vez al día. No envía canciones, letras, búsquedas ni claves API.",
                 "Opsional. Membagikan pengaturan tampilan, terjemahan, jendela dan kontrol, versi aplikasi serta bahasa sistem paling banyak sekali sehari. Tidak mengirim lagu, lirik, pencarian atau kunci API.");
+#if OFFICIAL_STORE_BUILD
+            if (CommunityAvailable)
+                LblTelemetryHint.Text += " " + SettingsText(
+                    "The same report includes whether Updates is enabled and the total number of openings since the last successful report.",
+                    "O mesmo relatório inclui se Novidades está ativado e o total de aberturas desde o último envio bem-sucedido.",
+                    "El mismo informe incluye si Novedades está activado y el total de aperturas desde el último envío correcto.",
+                    "Laporan yang sama mencakup status Pembaruan dan jumlah pembukaan sejak laporan terakhir berhasil dikirim.");
+#endif
         }
 
         internal Dictionary<string, object> CaptureSettingsTelemetry()
@@ -37,7 +45,7 @@ namespace FrontLineOverlay
                 : RestoreBounds;
             if (bounds.IsEmpty) bounds = new Rect(0, 0, 700, 300);
 
-            return new Dictionary<string, object>
+            var properties = new Dictionary<string, object>
             {
                 ["settings_schema"] = 2,
                 ["theme"] = theme,
@@ -69,6 +77,11 @@ namespace FrontLineOverlay
                 ["window_top"] = Telemetry.SettingNumber(bounds.Top),
                 ["window_state"] = WindowState.ToString().ToLowerInvariant(),
             };
+#if OFFICIAL_STORE_BUILD
+            if (CommunityAvailable)
+                properties["updates_enabled"] = Telemetry.Flag(AppSettings.GetBool("ShowCommunityUpdates", true));
+#endif
+            return properties;
         }
     }
 }
