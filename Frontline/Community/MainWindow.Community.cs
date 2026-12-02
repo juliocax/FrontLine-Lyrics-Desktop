@@ -38,20 +38,12 @@ public partial class MainWindow
         if (_communityFooter != null || _communityStopped) return;
         try
         {
-            // Package identity is a local distribution check, not remote Store attestation.
+            // Package identity selects the storage location only; it does not gate access.
             uint length = 0;
             bool packaged = GetCurrentPackageFullName(ref length, IntPtr.Zero) == 122;
-            if (!packaged)
-            {
-#if DEBUG
-                if (!Environment.GetCommandLineArgs().Contains("--community-preview", StringComparer.Ordinal)) return;
-#else
-                return;
-#endif
-            }
             _communityDirectory = packaged
                 ? System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "Community")
-                : System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FrontLineCommunityPreview");
+                : System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FrontLineLyrics", "Community");
             _communitySeen = long.TryParse(AppSettings.GetString("CommunityLastSeenId", "0"), NumberStyles.None, CultureInfo.InvariantCulture, out long seen) ? seen : 0;
             _communityEnabled = AppSettings.GetBool("ShowCommunityUpdates", true);
             _communityButton = new Button { Style = (Style)FindResource("SupportPillButton"), Margin = new Thickness(0,0,6,0), Tag = LoadSkipIcon("newspaper") ?? FallbackNewsIcon() };

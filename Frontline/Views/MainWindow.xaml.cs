@@ -75,7 +75,7 @@ namespace FrontLineOverlay
         private const int SkipIconDecodeWidth = 64;
         private const int MaxPythonRestarts = 5;
 
-        private const string HelpWebsiteUrl = "https://juliocax.github.io/FrontLine-Lyrics-Desktop/documentation_v1.7.0.html";
+        private const string HelpWebsiteUrl = "https://juliocax.github.io/FrontLine-Lyrics-Desktop/documentation_v1.8.0.html";
         private const string FeedbackFormUrl = "https://forms.gle/bwV1xeKncmGPATDaA";
         private const string StoreProductUrl = "ms-windows-store://pdp/?ProductId=9P6LNJCL8ZCC";
         private const string StoreReviewUrl = "ms-windows-store://review/?ProductId=9P6LNJCL8ZCC";
@@ -104,6 +104,8 @@ namespace FrontLineOverlay
         private double bgOpacity = 1.0;
         private bool _showThemeBehindLyrics = true;
         private bool _playerClock;
+        private bool _manualClockAvailable;
+        private bool _manualClockOverride;
         private bool _syncingLangPicker;
         private bool keepOriginalWithTranslation = false;
         private string lastCurrentLyricsOriginal = "";
@@ -940,7 +942,7 @@ namespace FrontLineOverlay
                 if (SettingsPanelTranslate != null) SettingsPanelTranslate.Visibility = Visibility.Collapsed;
                 if (SettingsPanelApp != null) SettingsPanelApp.Visibility = Visibility.Collapsed;
                 if (SettingsOpacityBlock != null) SettingsOpacityBlock.Visibility = Visibility.Visible;
-                if (BtnManualSyncToggle != null) BtnManualSyncToggle.Visibility = Visibility.Collapsed;
+
             }
             else
             {
@@ -1213,6 +1215,9 @@ namespace FrontLineOverlay
             BtnFeedback.Content = compact ? "" : t["SupportFeedback"];
             var pad = compact ? new Thickness(7, 0, 7, 0) : new Thickness(9, 0, 9, 0);
             BtnDonate.Padding = BtnRate.Padding = BtnFeedback.Padding = pad;
+#if OFFICIAL_STORE_BUILD
+            UpdateCommunityChrome(compact, pad);
+#endif
         }
 
         private void BtnResetFont_Click(object sender, RoutedEventArgs e)
@@ -1526,6 +1531,9 @@ namespace FrontLineOverlay
             _ = Task.Run(() => ConnectWebSocket(), _shutdown.Token);
             InitTelemetry();
             _ = CheckForStoreUpdateAsync(args);
+#if OFFICIAL_STORE_BUILD
+            InitializeCommunity();
+#endif
             if (!_welcomeWasShownAtLaunch)
                 AppSettings.SetString("LastSeenReleaseNotesVersion", ReleaseNotesWindow.CurrentVersion);
             else
@@ -1692,6 +1700,9 @@ namespace FrontLineOverlay
 
         protected override void OnClosed(EventArgs e)
         {
+#if OFFICIAL_STORE_BUILD
+            StopCommunity();
+#endif
             _saveTimer.Stop();
             PersistFestivalOnExit();
             PersistSettings();
@@ -1723,7 +1734,7 @@ namespace FrontLineOverlay
             if (TabSettingsLyrics != null) TabSettingsLyrics.Content = t["SettingsTabLyrics"];
             if (TabSettingsTranslate != null) TabSettingsTranslate.Content = t["SettingsTabTranslate"];
             if (TabSettingsApp != null) TabSettingsApp.Content = t["SettingsTabApp"];
-            BtnManualSyncToggle.Content = t["ManualSync"];
+
             LblTranslateTitle.Text = t["Translate"];
             if (LblAppLangTitle != null) LblAppLangTitle.Text = t["UILang"];
             LblKeepOriginal.Text = t["KeepOriginal"];
@@ -1824,7 +1835,7 @@ namespace FrontLineOverlay
             BtnFestivalSaveKey.ToolTip = t["TipFestivalSaveKey"];
             BtnFestivalStart.ToolTip = _festivalModeActive ? t["TipFestivalDone"] : t["TipFestivalStart"];
             BtnFestivalAddSong.ToolTip = t["TipFestivalAdd"];
-            BtnManualSyncToggle.ToolTip = t["TipManualSync"];
+
             BtnDonate.ToolTip = t["TipSupportDonate"];
             BtnRate.ToolTip = t["TipSupportRate"];
             BtnFeedback.ToolTip = t["TipSupportFeedback"];
@@ -1895,6 +1906,9 @@ namespace FrontLineOverlay
 
         private void UpdateVisualState(bool enableGhost)
         {
+#if OFFICIAL_STORE_BUILD
+            if (currentAppStatus != "IDLE") CommunityClose();
+#endif
             if (isResizing) return;
             isGhostMode = enableGhost && SettingsPopup?.IsOpen != true;
             IntPtr hwnd = new WindowInteropHelper(this).Handle;
@@ -1964,8 +1978,12 @@ namespace FrontLineOverlay
             bool show = TimingToolsAllowed();
             if (FestivalLineSkip != null)
                 FestivalLineSkip.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            if (BtnManualSyncToggle != null)
-                BtnManualSyncToggle.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            if (BtnManualClockSide != null)
+            {
+                BtnManualClockSide.Visibility = _manualClockAvailable && !isGhostMode && !isResizing
+                    ? Visibility.Visible : Visibility.Collapsed;
+                BtnManualClockSide.IsChecked = _manualClockOverride;
+            }
             if (!show && isManualSyncMode && !_festivalAwaitingFirstTap)
             {
                 isManualSyncMode = false;
@@ -2106,6 +2124,8 @@ namespace FrontLineOverlay
                 string? coverUrl = root.TryGetProperty("cover_art", out var c) ? c.GetString() : null;
                 bool festivalMode = root.TryGetProperty("festival_mode", out var fme) && fme.ValueKind == JsonValueKind.True;
                 bool playerClock = root.TryGetProperty("player_clock", out var pcl) && pcl.ValueKind == JsonValueKind.True;
+                bool manualClockAvailable = root.TryGetProperty("manual_clock_available", out var mca) && mca.ValueKind == JsonValueKind.True;
+                bool manualClockOverride = root.TryGetProperty("manual_clock_override", out var mco) && mco.ValueKind == JsonValueKind.True;
                 string lyricsServiceStatus = root.TryGetProperty("lyrics_service_status", out var lss) ? lss.GetString() ?? "ok" : "ok";
                 string lookupNotice = root.TryGetProperty("lyrics_lookup_notice", out var ln) && ln.ValueKind == JsonValueKind.String ? ln.GetString() ?? "" : "";
                 string? festivalAdvanceSong = null;
@@ -2143,6 +2163,8 @@ namespace FrontLineOverlay
                         : lyricsServiceStatus;
                     ApplyLyricsServiceStatus(serviceNotice);
                     _playerClock = playerClock;
+                    _manualClockAvailable = manualClockAvailable;
+                    _manualClockOverride = manualClockOverride;
 
                     ApplyAutoModeFromServer(autoMode);
 
@@ -2629,7 +2651,15 @@ namespace FrontLineOverlay
             SetOverlayBackVisible(IsFestivalHubOpen);
             if (!isResizing) UpdateVisualState(isGhostMode);
         }
-        private void BtnManualSync_Toggle(object sender, RoutedEventArgs e) { isManualSyncMode = !isManualSyncMode; FullLyricsList.Visibility = isManualSyncMode ? Visibility.Visible : Visibility.Collapsed; RefreshLyricDisplay(); BtnMenu.IsChecked = false; }
+        private void BtnManualClockSide_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_manualClockAvailable)
+            {
+                BtnManualClockSide.IsChecked = false;
+                return;
+            }
+            SendCommand("MANUAL_CLOCK_SET", autoOn: BtnManualClockSide.IsChecked == true);
+        }
         private void FullLyricsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (FullLyricsList.SelectedItem is not LyricLine s) return;
@@ -2818,7 +2848,7 @@ namespace FrontLineOverlay
         {
             try
             {
-                Process.Start(new ProcessStartInfo(ReleaseNotesWindow.Version16AnnouncementUrl) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(ReleaseNotesWindow.FullReleaseUrl ?? HelpWebsiteUrl) { UseShellExecute = true });
             }
             catch (Exception ex)
             {
