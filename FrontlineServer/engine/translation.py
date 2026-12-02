@@ -231,6 +231,21 @@ def _thai_converter():
     return convert
 
 
+def _is_fallback_script_character(char: str) -> bool:
+    """Letters and combining marks must be transliterated as a single unit.
+
+    Excludes scripts whose dedicated converters handle neighboring characters.
+    """
+    category = unicodedata.category(char)
+    if category[0] not in ("L", "M"):
+        return False
+    if unicodedata.name(char, "").startswith("LATIN "):
+        return False
+    if _is_japanese_character(char) or _is_hangul(char) or _is_thai_letter(char):
+        return False
+    return True
+
+
 def romanize_line(text: str, *, japanese: Optional[bool] = None) -> str:
     """Preserve Latin text and use kana to distinguish Japanese from Mandarin."""
     if japanese is None:
@@ -289,8 +304,21 @@ def romanize_line(text: str, *, japanese: Optional[bool] = None) -> str:
                 index = end
                 continue
 
-            if char.isalpha() and not unicodedata.name(char, "").startswith("LATIN "):
-                char = anyascii(char) or char
+            # A combining accent attached to Latin text is part of that text.
+            if (unicodedata.category(char)[0] == "M" and index > 0
+                    and unicodedata.name(text[index - 1], "").startswith("LATIN ")):
+                parts.append(char)
+                index += 1
+                continue
+            if _is_fallback_script_character(char):
+                end = index + 1
+                while end < len(text) and _is_fallback_script_character(text[end]):
+                    end += 1
+                original = text[index:end]
+                normalized = unicodedata.normalize("NFKC", original)
+                parts.append(anyascii(normalized) or original)
+                index = end
+                continue
             parts.append(char)
             index += 1
         return "".join(parts)

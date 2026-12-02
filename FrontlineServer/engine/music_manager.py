@@ -188,6 +188,7 @@ class MusicManager:
         # Spotify / YouTube Music: Auto can ride the player's own timeline instead.
         self._listen_use_shazam = False
         self._clock_from_shazam = False
+        self.manual_clock_override = False
         self._media_busy = False
         self._lyrics_lookup_failed_at = None
         self.lyrics_lookup_notice = None
@@ -260,13 +261,50 @@ class MusicManager:
             return True
         return not self._session_trusts_song_clock(src)
 
+    def _manual_clock_available(self) -> bool:
+        """A recognized track whose playback timeline can normally drive lyrics."""
+        return (self.is_listening and self.search_completed and bool(self.synced_lyrics)
+                and not self.festival_mode and not self.manual_mode
+                and not self._clock_from_shazam
+                and self.track_source in ("media", "shazam")
+                and self._session_trusts_song_clock())
+
+    def set_manual_clock(self, enabled: bool) -> None:
+        """Keep metadata auto-follow, but optionally decouple lyric timing from SMTC."""
+        if not self._manual_clock_available():
+            return
+        enabled = bool(enabled)
+        if enabled == self.manual_clock_override:
+            return
+        self.manual_clock_override = enabled
+        self._prev_drift = None
+        if enabled:
+            # The current lyric position becomes an independent running clock.
+            if self.clock_paused:
+                self._resume_clock()
+            self.media_paused = False
+        else:
+            # Immediately rejoin Spotify's actual playback position.
+            info = getattr(self.watcher, "ultima_info", None)
+            key = self._track_key(self.current_song, self.current_artist)
+            if info is not None and info.chave == key:
+                pos = sane_media_position(info.posicao)
+                if pos is not None:
+                    self.system_reference_time = time.time() - pos
+                    self.clock_paused = False
+                    self.pause_moment = 0.0
+                    self.media_paused = False
+                self._sync_media_pause(info)
+            self.next_reanchor = time.time()
+            self.calibrating_until = time.time() + tuning.CALIBRATION_WINDOW
+
     def _lyrics_follow_player(self) -> bool:
         """True when skip/seek/pause on the music app moves the lyric clock.
 
         Spotify, Apple Music, YouTube Music, etc. Festival Mode and Shazam/
         live/video clocks do not follow the player timeline this way.
         """
-        if self.festival_mode:
+        if self.festival_mode or self.manual_clock_override:
             return False
         if getattr(self, "_clock_from_shazam", False):
             return False
@@ -328,6 +366,7 @@ class MusicManager:
             self._lyrics_lookup_failed_at = None
             self._cover_tried = set()
             self._clock_from_shazam = False
+            self.manual_clock_override = False
             self._next_live_fingerprint = 0.0
             self._live_fp_busy = False
             self._live_fp_drift_hits = 0
@@ -377,6 +416,7 @@ class MusicManager:
             self.pause_moment = 0.0
             self.media_paused = False
             self._clock_from_shazam = lock_shazam_clock
+            self.manual_clock_override = False
             self._listen_use_shazam = False
             self._live_fp_drift_hits = 0
             if lock_shazam_clock:
@@ -679,11 +719,13 @@ class MusicManager:
                     self._listen_use_shazam = True
                     self._clock_from_shazam = False
                 return
-            self._sync_media_pause(info)
+            if not self.manual_clock_override:
+                self._sync_media_pause(info)
             self._maybe_fill_cover(info)
             if (info.tocando and not self.clock_paused
                     and self.track_source in ("media", "shazam")
                     and not self._clock_from_shazam
+                    and not self.manual_clock_override
                     and self._session_trusts_song_clock(info)
                     and chave == faixa_atual):
                 # Sync servo (Warith Adetayo): 12s calibration window with
@@ -1208,6 +1250,8 @@ class MusicManager:
             "artist": self.current_artist,
             "cover_art": getattr(self, "current_cover", ""),
             "player_clock": self._lyrics_follow_player(),
+            "manual_clock_available": self._manual_clock_available(),
+            "manual_clock_override": self.manual_clock_override,
         }
         # 10Hz * full lyrics recreated the ListBox on the C# side and bloated
         # RAM (OOM 8007000e). Only include the full list when it changed.
